@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package image_lifter.v1;
+
+// ─────────────────────────────────────────────────────────────
+// Service
+// ─────────────────────────────────────────────────────────────
+
+service ImageLifterService {
+  // Stream progress updates followed by the final result.
+  rpc LiftImages(LiftRequest) returns (stream LiftProgress);
+}
+
+// ─────────────────────────────────────────────────────────────
+// Request
+// ─────────────────────────────────────────────────────────────
+
+message LiftRequest {
+  repeated string image_paths = 1;  // absolute paths on the server
+  string output_dir            = 2;  // directory to write results
+  int32  image_size            = 3;  // resize target (default 518)
+  float  conf_threshold        = 4;  // point confidence cutoff (default 0.1)
+}
+
+// ─────────────────────────────────────────────────────────────
+// Streaming response
+// ─────────────────────────────────────────────────────────────
+
+message LiftProgress {
+  oneof payload {
+    ProgressUpdate progress = 1;
+    LiftResult     result   = 2;
+    ErrorInfo      error    = 3;
+  }
+}
+
+message ProgressUpdate {
+  float  progress = 1;  // 0.0 – 1.0
+  string message  = 2;
+}
+
+message LiftResult {
+  string          point_cloud_path        = 1;  // .ply
+  repeated string depth_map_paths         = 2;  // per-frame .npy
+  string          camera_poses_path       = 3;  // .npy  shape (S,4,4)
+  string          camera_intrinsics_path  = 4;  // .npy  shape (S,3,3)
+}
+
+message ErrorInfo {
+  string code    = 1;
+  string message = 2;
+}

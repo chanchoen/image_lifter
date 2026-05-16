@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(sysctl -n machdep.cpu.brand_string)",
+      "Bash(sysctl -n hw.model)",
+      "Bash(system_profiler SPHardwareDataType)",
+      "Bash(xargs -I{} sh -c 'echo \"=== {} ===\" && head -15 {}')"
+    ]
+  }
+}

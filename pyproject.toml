@@ -1,0 +1,29 @@
+[project]
+name = "image-lifter"
+version = "0.1.0"
+description = "Image/video to 3D reconstruction service using VGGT"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.3.0",
+    "torchvision>=0.18.0",
+    "grpcio>=1.63.0",
+    "grpcio-tools>=1.63.0",
+    "einops>=0.7.0",
+    "safetensors>=0.4.0",
+    "huggingface-hub>=0.23.0",
+    "numpy>=1.26.0",
+    "opencv-python>=4.9.0",
+    "pillow>=10.0.0",
+    "vggt @ git+https://github.com/facebookresearch/vggt.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.4.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["domain*", "application*", "infrastructure*", "apps*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
